@@ -18,6 +18,7 @@ class Order(
      */
     fun addProduct(product: Product?) {
         // TODO: add product to _products, ignore null
+        product?.let {_products.add(it)}
     }
 
     /**
@@ -25,6 +26,8 @@ class Order(
      */
     fun removeProductById(productId: Int) {
         // TODO: remove product from _products by id
+        val product = _products.find {it.id == productId}
+        product?.let { _products.remove(it) }
     }
 
     /**
@@ -32,7 +35,7 @@ class Order(
      */
     override fun calculateTotal(): Int {
         // TODO: sum the prices of all products
-        return 0
+        return _products.sumOf { it.price }
     }
 
     /**
@@ -41,6 +44,10 @@ class Order(
      */
     fun pay() {
         // TODO: throw if _products is empty, otherwise set status to Paid
+        if (_products.isEmpty()) {
+            throw IllegalStateException("Order is empty")
+        }
+        status = OrderStatus.Paid
     }
 
     /**
@@ -49,5 +56,7 @@ class Order(
      */
     fun cancel(reason: String?) {
         // TODO: set status to Cancelled with reason (default "Unknown reason" if null)
+        val cancel_reason = reason ?: "Unknown reason"
+        status = OrderStatus.Cancelled(cancel_reason)
     }
 }
