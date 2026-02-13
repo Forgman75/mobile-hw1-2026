@@ -27,6 +27,7 @@ class Order(
     fun removeProductById(productId: Int) {
         // TODO: remove product from _products by id
         val product = _products.find {it.id == productId}
+        product?.let { _products.remove(it) }
     }
 
     /**
