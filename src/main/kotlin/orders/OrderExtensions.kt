@@ -1,5 +1,10 @@
 package orders
 
+import kotlin.div
+import kotlin.invoke
+import kotlin.text.toInt
+import kotlin.times
+
 /**
  * Applies a percentage discount to every product in the order.
  *
@@ -14,5 +19,15 @@ fun Order.applyDiscount(
     discountPercent: Int,
     logger: ((String) -> Unit)? = null
 ) {
-    // TODO: apply discount to each product using extension + scoped functions
+
+    val currentProducts = this.products
+
+    currentProducts.forEach { product ->
+        val discount = (100 - discountPercent) / 100.0
+        val newPrice = (product.price * discount).toInt()
+        removeProductById(product.id)
+        addProduct(product.copy(price = newPrice))
+        logger?.invoke("$product get $discount% discount and new price $newPrice")
+    }
 }
+
